@@ -1,0 +1,52 @@
+/* ===== Bannière d'accueil (HeroShowcase) ===== */
+
+/* Changement de collection : l'image arrive / repart verticalement */
+@keyframes hero-img-enter-top {
+  from { opacity: 0; transform: translateY(-60vh); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes hero-img-enter-bottom {
+  from { opacity: 0; transform: translateY(60vh); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes hero-img-exit-bottom {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(60vh); }
+}
+@keyframes hero-img-exit-top {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-60vh); }
+}
+
+/* Changement de look : glissement latéral */
+@keyframes hero-flip-exit-left {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(-45%); }
+}
+@keyframes hero-flip-exit-right {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(45%); }
+}
+@keyframes hero-flip-enter-from-right {
+  from { opacity: 0; transform: translateX(45%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes hero-flip-enter-from-left {
+  from { opacity: 0; transform: translateX(-45%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes hero-line-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hero-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes hero-bg-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}

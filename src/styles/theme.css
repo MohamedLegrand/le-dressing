@@ -1,0 +1,19 @@
+/* Thème « jaune clair » de Le Dressing — source unique des couleurs et polices */
+@theme {
+  --color-primary-50: #fffdf0;
+  --color-primary-100: #fff8d6;
+  --color-primary-200: #ffefa3;
+  --color-primary-400: #ffd84d;
+  --color-primary-600: #e0b200;
+
+  --color-ink: #2b2a26;
+  --color-muted: #6b675c;
+  --color-accent: #c2410c;
+
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Archivo', 'Inter', system-ui, sans-serif;
+  --font-script: 'Dancing Script', cursive;
+
+  --radius-card: 1rem;
+}
