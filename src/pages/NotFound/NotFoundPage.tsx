@@ -89,13 +89,19 @@ export function NotFoundPage() {
             <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
               {categories.map((c) => (
                 <li key={c.slug}>
-                  <Link to={ROUTES.category(c.slug)} className="hover:text-primary-400">
+                  <Link
+                    to={ROUTES.category(c.slug)}
+                    className="inline-flex min-h-10 items-center hover:text-primary-400"
+                  >
                     {c.label}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link to={ROUTES.contact} className="hover:text-primary-400">
+                <Link
+                  to={ROUTES.contact}
+                  className="inline-flex min-h-10 items-center hover:text-primary-400"
+                >
                   Contact
                 </Link>
               </li>

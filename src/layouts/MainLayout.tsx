@@ -1,12 +1,14 @@
 import { Suspense } from 'react';
 import { Outlet } from 'react-router';
-import { Header } from '@/components/layout/Header';
-import { Footer } from '@/components/layout/Footer';
 import { ScrollToTop } from '@/components/common/ScrollToTop';
+import { Footer } from '@/components/layout/Footer';
+import { Header } from '@/components/layout/Header';
+import { MobileTabBar } from '@/components/layout/MobileTabBar';
 
 export function MainLayout() {
   return (
-    <div className="flex min-h-screen flex-col">
+    // Sur mobile, réserve la place de la barre d'onglets du bas (+ zone de sécurité iPhone)
+    <div className="flex min-h-svh flex-col pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0 landscape-phone:pb-0">
       <ScrollToTop />
       <Header />
       <main className="flex-1">
@@ -15,6 +17,7 @@ export function MainLayout() {
         </Suspense>
       </main>
       <Footer />
+      <MobileTabBar />
     </div>
   );
 }

@@ -183,7 +183,7 @@ export function HeroShowcase() {
         />
       )}
 
-      <div className="relative mx-auto flex min-h-[calc(100svh-4rem)] w-full max-w-7xl flex-col px-4 pt-8 pb-6 sm:px-6 md:pt-10 lg:px-8">
+      <div className="relative mx-auto flex min-h-[calc(100svh-7.5rem-env(safe-area-inset-bottom))] w-full max-w-7xl md:min-h-[calc(100svh-4rem)] landscape-phone:min-h-[calc(100svh-4rem)] flex-col px-4 pt-8 pb-6 sm:px-6 md:pt-10 lg:px-8 landscape-phone:pt-4 landscape-phone:pb-4">
         {/* ---------- Ligne du haut : collection + looks / pastilles ---------- */}
         <div className="flex items-start justify-between gap-4">
           <div>
@@ -202,7 +202,7 @@ export function HeroShowcase() {
                     type="button"
                     onClick={() => goToLook(i)}
                     aria-pressed={i === look}
-                    className={`flex items-center gap-1.5 transition-colors ${i === look ? 'font-semibold text-ink' : 'text-ink/55 hover:text-ink'}`}
+                    className={`flex min-h-10 items-center gap-1.5 px-1 transition-colors ${i === look ? 'font-semibold text-ink' : 'text-ink/55 hover:text-ink'}`}
                   >
                     <span
                       className={`size-1.5 rounded-full border border-current ${i === look ? 'bg-current' : ''}`}
@@ -215,7 +215,7 @@ export function HeroShowcase() {
           </div>
 
           <div className="flex flex-col items-end gap-2">
-            <div className="flex items-center gap-2" role="group" aria-label="Trouvez votre style">
+            <div className="-mr-2 flex items-center" role="group" aria-label="Trouvez votre style">
               {slides.map((s, i) => (
                 <button
                   key={s.id}
@@ -224,9 +224,14 @@ export function HeroShowcase() {
                   aria-pressed={i === index}
                   aria-label={`Collection ${s.pill}`}
                   title={s.pill}
-                  className={`rounded-full transition-all ${i === index ? 'size-6 ring-2 ring-ink ring-offset-2 ring-offset-transparent sm:size-8' : 'size-5 hover:scale-110 sm:size-6'}`}
-                  style={{ backgroundColor: s.swatch }}
-                />
+                  className="group flex size-10 items-center justify-center rounded-full"
+                >
+                  {/* Zone tactile de 40 px, pastille visible plus petite */}
+                  <span
+                    className={`block rounded-full transition-all ${i === index ? 'size-6 ring-2 ring-ink ring-offset-2 ring-offset-transparent sm:size-8' : 'size-5 group-hover:scale-110 sm:size-6'}`}
+                    style={{ backgroundColor: s.swatch }}
+                  />
+                </button>
               ))}
             </div>
             <p className="text-xs whitespace-nowrap text-ink/60">Trouvez votre style</p>
@@ -234,19 +239,19 @@ export function HeroShowcase() {
         </div>
 
         {/* ---------- Contenu : titres / image / détails ---------- */}
-        <div className="grid flex-1 grid-cols-1 items-center gap-x-10 gap-y-5 py-6 md:grid-cols-[1.15fr_1fr] md:grid-rows-[auto_auto] md:py-4">
+        <div className="grid flex-1 grid-cols-1 items-center gap-x-10 gap-y-5 py-6 md:grid-cols-[1.15fr_1fr] md:grid-rows-[auto_auto] md:py-4 landscape-phone:grid-cols-[1.1fr_1fr] landscape-phone:grid-rows-[auto_auto] landscape-phone:gap-x-6 landscape-phone:gap-y-3 landscape-phone:py-2">
           {/* Titres */}
-          <div className="md:col-start-1 md:row-start-1 md:self-end">
+          <div className="md:col-start-1 md:row-start-1 md:self-end landscape-phone:col-start-1 landscape-phone:row-start-1 landscape-phone:self-end">
             <h1
               key={collectionKey}
-              className="font-display text-5xl leading-[0.92] font-extrabold tracking-tight uppercase sm:text-6xl lg:text-7xl xl:text-8xl"
+              className="font-display text-[clamp(2.25rem,11vw,3rem)] leading-[0.92] font-extrabold tracking-tight uppercase sm:text-6xl lg:text-7xl xl:text-8xl landscape-phone:text-4xl"
               style={anim('hero-line-in', 650, 80)}
             >
               {slide.title}
             </h1>
             <p
               key={lookKey}
-              className="mt-1 font-script text-5xl leading-tight font-bold sm:text-6xl lg:text-7xl"
+              className="mt-1 font-script text-[clamp(2.25rem,11vw,3rem)] leading-tight font-bold sm:text-6xl lg:text-7xl landscape-phone:text-4xl"
               style={{ color: current.color, ...anim('hero-line-in', 600, 160) }}
             >
               {current.name}
@@ -255,7 +260,7 @@ export function HeroShowcase() {
 
           {/* Image : affichée en entier, flottante */}
           <div
-            className="relative h-[46svh] touch-pan-y md:col-start-2 md:row-span-2 md:row-start-1 md:h-[58svh]"
+            className="relative h-[46svh] touch-pan-y md:col-start-2 md:row-span-2 md:row-start-1 md:h-[58svh] landscape-phone:col-start-2 landscape-phone:row-span-2 landscape-phone:row-start-1 landscape-phone:h-[72svh]"
             onPointerDown={onPointerDown}
             onPointerUp={onPointerUp}
             onPointerCancel={() => (pointerX.current = null)}
@@ -312,7 +317,7 @@ export function HeroShowcase() {
           </div>
 
           {/* Détails */}
-          <div className="md:col-start-1 md:row-start-2 md:self-start">
+          <div className="md:col-start-1 md:row-start-2 md:self-start landscape-phone:col-start-1 landscape-phone:row-start-2 landscape-phone:self-start">
             <p
               key={collectionKey}
               className="text-base text-ink/80 sm:text-lg"
@@ -333,7 +338,7 @@ export function HeroShowcase() {
             </ul>
             <p
               key={`d-${lookKey}`}
-              className="mt-4 max-w-md text-sm leading-relaxed text-ink/70 italic sm:text-base"
+              className="mt-4 max-w-md text-sm leading-relaxed text-ink/70 italic sm:text-base landscape-phone:hidden"
               style={anim('hero-line-in', 600, 420)}
             >
               {current.description}
@@ -366,10 +371,7 @@ export function HeroShowcase() {
                 style={anim('hero-line-in', 500, 120)}
               >
                 {product ? (
-                  <PriceTag
-                    price={product.price}
-                    className="text-4xl sm:text-5xl"
-                  />
+                  <PriceTag price={product.price} className="text-4xl sm:text-5xl" />
                 ) : (
                   <p className="font-display text-4xl font-extrabold tabular-nums sm:text-5xl">
                     Look {pad(look + 1)}
@@ -379,7 +381,7 @@ export function HeroShowcase() {
               </div>
               <Link
                 to={product ? ROUTES.product(product.slug) : slide.cta.to}
-                className="inline-flex items-center rounded-full bg-ink px-6 py-3 text-sm font-semibold text-primary-50 transition-colors hover:bg-primary-600 hover:text-ink"
+                className="inline-flex items-center rounded-full bg-ink px-6 py-3 text-sm font-semibold text-primary-50 transition-colors hover:bg-flag-green hover:text-white"
               >
                 {product ? 'Voir le look' : slide.cta.label}
               </Link>

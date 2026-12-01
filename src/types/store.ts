@@ -19,9 +19,10 @@ export interface StoreInfo {
   whatsapp: string;
   currency: string;
   locale: string;
-  mapEmbedUrl: string;
+  /** Position exacte de la boutique (OpenStreetMap) */
+  location: { lat: number; lng: number; landmark: string };
   openingHours: OpeningHours[];
-  socials: { instagram?: string; facebook?: string; tiktok?: string };
+  socials: { facebook?: string; instagram?: string };
 }
 
 export interface Testimonial {

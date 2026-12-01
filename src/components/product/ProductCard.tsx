@@ -42,10 +42,7 @@ export function ProductCard({ product }: { product: Product }) {
         </h3>
         <p className="line-clamp-1 text-xs text-ink/70 sm:text-sm">{product.pieces.join(' · ')}</p>
         <div className="mt-auto flex items-end justify-between gap-2 pt-3">
-          <PriceTag
-            price={product.price}
-            className="text-base sm:text-lg"
-          />
+          <PriceTag price={product.price} className="text-base sm:text-lg" />
           <span className="hidden shrink-0 text-xs font-semibold text-ink/70 sm:inline underline-offset-4 group-hover:underline">
             Voir le look
           </span>

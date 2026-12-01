@@ -30,7 +30,10 @@ export async function getProductBySlug(slug: string): Promise<Product | undefine
 }
 
 export async function getNewArrivals(limit = 8): Promise<Product[]> {
-  return applyFilters(products.filter((p) => p.isNew), { sort: 'newest' }).slice(0, limit);
+  return applyFilters(
+    products.filter((p) => p.isNew),
+    { sort: 'newest' },
+  ).slice(0, limit);
 }
 
 export async function getPromotions(): Promise<Product[]> {

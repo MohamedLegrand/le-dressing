@@ -21,7 +21,7 @@ type FormValues = z.infer<typeof schema>;
 type Status = 'idle' | 'sent' | 'error';
 
 const inputClass =
-  'w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-sm text-ink placeholder:text-ink/40 transition-colors focus:border-ink focus:outline-none aria-invalid:border-[#CE1126]';
+  'w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-base text-ink sm:text-sm placeholder:text-ink/40 transition-colors focus:border-ink focus:outline-none aria-invalid:border-[#CE1126]';
 
 function Field({
   id,
@@ -142,7 +142,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full rounded-full bg-ink px-8 py-3.5 text-sm font-semibold text-primary-50 transition-colors hover:bg-ink/85 disabled:opacity-60 sm:w-auto"
+        className="w-full rounded-full bg-ink px-8 py-3.5 text-sm font-semibold text-primary-50 transition-colors hover:bg-flag-green disabled:opacity-60 sm:w-auto"
       >
         {isSubmitting ? 'Envoi…' : 'Envoyer'}
       </button>

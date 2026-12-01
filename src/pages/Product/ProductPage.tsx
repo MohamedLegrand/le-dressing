@@ -56,10 +56,7 @@ function ProductDetails({ product }: { product: Product }) {
           >
             {product.name}
           </h1>
-          <PriceTag
-            price={product.price}
-            className="mt-4 text-3xl sm:text-4xl"
-          />
+          <PriceTag price={product.price} className="mt-4 text-3xl sm:text-4xl" />
           <p className="mt-5 text-ink/75">{product.description}</p>
 
           <div className="mt-6">
@@ -102,7 +99,7 @@ function ProductDetails({ product }: { product: Product }) {
               href={buildWhatsAppLink(productOrderMessage(product.name, size))}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full bg-ink px-7 py-3.5 text-sm font-semibold text-primary-50 transition-colors hover:bg-ink/85"
+              className="rounded-full bg-ink px-7 py-3.5 text-sm font-semibold text-primary-50 transition-colors hover:bg-flag-green"
             >
               Commander sur WhatsApp
             </a>

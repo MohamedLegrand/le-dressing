@@ -24,7 +24,7 @@ export function RouteError() {
         <button
           type="button"
           onClick={() => window.location.reload()}
-          className="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-primary-50 hover:bg-ink/85"
+          className="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-primary-50 hover:bg-flag-green"
         >
           Recharger la page
         </button>

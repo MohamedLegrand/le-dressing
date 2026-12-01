@@ -6,6 +6,8 @@ export function buildWhatsAppLink(message: string): string {
 }
 
 export function productOrderMessage(productName: string, size?: string, color?: string): string {
-  const details = [size && `taille ${size}`, color && `couleur ${color}`].filter(Boolean).join(', ');
+  const details = [size && `taille ${size}`, color && `couleur ${color}`]
+    .filter(Boolean)
+    .join(', ');
   return `Bonjour, je suis intéressé(e) par « ${productName} »${details ? ` (${details})` : ''}.`;
 }

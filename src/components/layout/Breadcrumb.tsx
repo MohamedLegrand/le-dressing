@@ -11,7 +11,13 @@ export function Breadcrumb({ items }: { items: Crumb[] }) {
       {items.map((c, i) => (
         <span key={c.label}>
           {i > 0 && ' / '}
-          {c.to ? <Link to={c.to} className="hover:text-ink">{c.label}</Link> : <span className="text-ink">{c.label}</span>}
+          {c.to ? (
+            <Link to={c.to} className="inline-flex min-h-10 items-center hover:text-ink">
+              {c.label}
+            </Link>
+          ) : (
+            <span className="text-ink">{c.label}</span>
+          )}
         </span>
       ))}
     </nav>

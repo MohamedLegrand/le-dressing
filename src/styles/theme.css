@@ -8,7 +8,12 @@
 
   --color-ink: #2b2a26;
   --color-muted: #6b675c;
-  --color-accent: #c2410c;
+  /* Couleurs du Cameroun (vert · rouge · jaune) */
+  --color-flag-green: #007a5e;
+  --color-flag-red: #ce1126;
+  --color-flag-yellow: #fcd116;
+  /* Accent du site (petits titres, mises en avant) : le rouge du drapeau */
+  --color-accent: #ce1126;
 
   --font-heading: 'Playfair Display', Georgia, serif;
   --font-body: 'Inter', system-ui, sans-serif;
